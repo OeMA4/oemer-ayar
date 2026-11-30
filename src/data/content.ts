@@ -209,7 +209,7 @@ export const projects = {
         de: 'Ablösung einer Bestandsanwendung durch eine Neuentwicklung in Java, Spring Boot und Angular – von der fachlichen Anforderung bis zum termingerechten Livegang und der anschließenden Betreuung im Betrieb. Zusätzlich Aufbau einer UI-Library, die in mindestens vier Projekten im Einsatz ist.',
         en: 'Replaced a legacy application with a new build in Java, Spring Boot and Angular – from business requirements to an on-time go-live and subsequent support in operation. Also built a UI library that is used by at least four projects.',
       },
-      tech: ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'MySQL', 'Docker', 'Keycloak', 'Hibernate'],
+      tech: ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'MySQL', 'Liquibase', 'Docker', 'Keycloak', 'Hibernate'],
       logo: { src: bafaLogo, alt: 'BAFA' },
     },
     {
