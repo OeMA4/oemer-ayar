@@ -174,6 +174,7 @@ export const projects = {
         'TypeScript',
         'Angular 17',
         'PostgreSQL',
+        'Liquibase',
         'Keycloak',
         'Docker',
         'Microsoft Azure',
@@ -305,7 +306,7 @@ export const tech = {
     },
     {
       title: { de: 'Tools & Datenbanken', en: 'Tools & databases' },
-      skills: [adv('PostgreSQL'), adv('MySQL'), adv('MongoDB'), adv('Git'), adv('IntelliJ IDEA'), adv('Maven'), adv('ELK Stack')],
+      skills: [adv('PostgreSQL'), adv('Liquibase'), adv('MySQL'), adv('MongoDB'), adv('Git'), adv('IntelliJ IDEA'), adv('Maven'), adv('ELK Stack')],
     },
     {
       title: { de: 'Methodik', en: 'Methodology' },
