@@ -160,8 +160,8 @@ export const projects = {
       title: { de: 'Enterprise Backend-Entwicklung', en: 'Enterprise backend development' },
       sector: { de: 'Finanzdienstleistung', en: 'Financial services' },
       description: {
-        de: 'Backend-Entwicklung in einer Microservice-Architektur. Innerhalb von sechs Monaten nach Projekteinstieg ging das Produkt gemeinsam mit dem Team in Produktion; seitdem Begleitung in Betrieb und Wartung sowie weitere Produkte mitentwickelt und live gebracht. Retrospektiven eingeführt und moderiert – für ein einheitliches Vorgehen bei Bugs, Problemlösung und Kommunikation. Seit Anfang 2026 überwiegend KI-gestützte Entwicklung – zunächst mit Claude Code, inzwischen mit GitHub Copilot.',
-        en: 'Backend development in a microservice architecture. Within six months of joining, the product went into production together with the team; since then supporting operations and maintenance and helping build and launch further products. Introduced and facilitated retrospectives – giving the team a shared approach to bugs, problem solving and communication. Since early 2026, development has been predominantly AI-assisted – first with Claude Code, now with GitHub Copilot.',
+        de: 'Backend-Entwicklung in einer Microservice-Architektur. Innerhalb von sechs Monaten nach Projekteinstieg ging das Produkt gemeinsam mit dem Team in Produktion; seitdem Begleitung in Betrieb und Wartung sowie weitere Produkte mitentwickelt und live gebracht – u. a. API-first mit OpenAPI und Anbindung externer Bank-Schnittstellen. Retrospektiven eingeführt und moderiert – für ein einheitliches Vorgehen bei Bugs, Problemlösung und Kommunikation. Seit Anfang 2026 überwiegend KI-gestützte Entwicklung – zunächst mit Claude Code, inzwischen mit GitHub Copilot.',
+        en: 'Backend development in a microservice architecture. Within six months of joining, the product went into production together with the team; since then supporting operations and maintenance and helping build and launch further products – including API-first development with OpenAPI and integrating external banking APIs. Introduced and facilitated retrospectives – giving the team a shared approach to bugs, problem solving and communication. Since early 2026, development has been predominantly AI-assisted – first with Claude Code, now with GitHub Copilot.',
       },
       role: {
         de: 'Senior Backend Developer',
@@ -169,16 +169,22 @@ export const projects = {
       },
       tech: [
         'Kotlin',
-        'Java 21',
+        'Kotlin Coroutines',
+        'Java 25',
         'Spring Boot 4',
+        'Spring Cloud',
+        'OpenAPI',
         'TypeScript',
-        'Angular 17',
+        'Angular 22',
         'PostgreSQL',
         'Liquibase',
+        'Flyway',
         'Keycloak',
+        'Testcontainers',
         'Docker',
         'Microsoft Azure',
         'Kubernetes',
+        'Helm',
         'GitHub Actions',
         'OpenTelemetry',
         'Grafana',
@@ -279,7 +285,7 @@ export const tech = {
   groups: [
     {
       title: { de: 'Backend', en: 'Backend' },
-      skills: [adv('Java 21'), adv('Kotlin'), adv('Spring Boot 4'), adv('TypeScript'), adv('Node.js'), adv('JUnit'), adv('Mockito'), basic('Kafka')],
+      skills: [adv('Java 25'), adv('Kotlin'), adv('Kotlin Coroutines'), adv('Spring Boot 4'), adv('Spring Cloud'), adv('OpenAPI'), adv('TypeScript'), adv('Node.js'), adv('JUnit'), adv('Mockito'), adv('MockK'), adv('Testcontainers'), basic('Kafka')],
     },
     {
       title: { de: 'Frontend', en: 'Frontend' },
@@ -292,6 +298,7 @@ export const tech = {
         adv('AWS'),
         adv('Docker'),
         adv('Kubernetes'),
+        adv('Helm'),
         adv('GitHub Actions'),
         adv('GitLab CI'),
         adv('OpenTelemetry'),
@@ -302,15 +309,15 @@ export const tech = {
     },
     {
       title: { de: 'Security', en: 'Security' },
-      skills: [adv('OWASP Top 10'), adv('Secure Coding'), adv('Keycloak'), adv('OAuth 2.0 / OIDC')],
+      skills: [adv('OWASP Top 10'), adv('Secure Coding'), adv('Keycloak'), adv('OAuth 2.0 / OIDC'), adv('CORS'), adv('Dependabot')],
     },
     {
       title: { de: 'Tools & Datenbanken', en: 'Tools & databases' },
-      skills: [adv('PostgreSQL'), adv('Liquibase'), adv('MySQL'), adv('MongoDB'), adv('Git'), adv('IntelliJ IDEA'), adv('Maven'), adv('ELK Stack')],
+      skills: [adv('PostgreSQL'), adv('Liquibase'), adv('Flyway'), adv('MySQL'), adv('MongoDB'), adv('Git'), adv('IntelliJ IDEA'), adv('Maven'), adv('SonarQube'), adv('ELK Stack')],
     },
     {
       title: { de: 'Methodik', en: 'Methodology' },
-      skills: [adv('Scrum'), adv('Agile'), adv('Code Reviews'), adv({ de: 'Architektur-Design', en: 'Architecture design' })],
+      skills: [adv('Scrum'), adv('Agile'), adv('Code Reviews'), adv({ de: 'Architektur-Design', en: 'Architecture design' }), adv({ de: 'Hexagonale Architektur', en: 'Hexagonal architecture' })],
     },
     {
       title: { de: 'KI & Agentic Coding', en: 'AI & agentic coding' },
