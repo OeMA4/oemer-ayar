@@ -181,6 +181,7 @@ export const projects = {
         'Flyway',
         'Keycloak',
         'Testcontainers',
+        'Hexagonale Architektur',
         'Docker',
         'Microsoft Azure',
         'Kubernetes',
