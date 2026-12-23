@@ -142,14 +142,6 @@ const jsonLd = {
         });
       }
 
-      // E-Mail-Adresse erst im Browser zusammensetzen (Spam-Schutz)
-      document.querySelectorAll<HTMLAnchorElement>('[data-mail-user]').forEach((a) => {
-        const address = `${a.dataset.mailUser}@${a.dataset.mailDomain}`;
-        a.href = `mailto:${address}`;
-        const label = a.querySelector('[data-mail-label]');
-        if (label) label.textContent = address;
-      });
-
       // Kontaktformular ohne Seitenwechsel absenden
       const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
       if (form) {

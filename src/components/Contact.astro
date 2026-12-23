@@ -26,12 +26,6 @@ const profiles = [
 
         <h3 class="mono">{contact.direct[lang]}</h3>
         <ul class="contact-links" role="list">
-          <li>
-            <a data-mail-user={site.emailUser} data-mail-domain={site.emailDomain}>
-              <span class="mono">E-Mail</span>
-              <span data-mail-label>{site.emailUser}(at){site.emailDomain}</span>
-            </a>
-          </li>
           {
             profiles.map((p) => (
               <li>

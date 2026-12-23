@@ -21,9 +21,6 @@ export const site = {
   role: 'Senior Backend & Fullstack Developer · IT Consultant',
   company: 'AyT Consulting',
   url: 'https://oemer-ayar.de',
-  // E-Mail wird im Markup nicht als Klartext ausgegeben (Spam-Schutz).
-  emailUser: 'info',
-  emailDomain: 'oemer-ayar.de',
   formspreeId: 'xpqwvkpg',
   // Auf false setzen, wenn gerade keine Anfragen erwünscht sind.
   available: true,
@@ -491,7 +488,7 @@ export const contact = {
     de: 'Ich bin offen für neue Projekte – remote oder vor Ort. Interesse an einer Zusammenarbeit? Ich freue mich auf Ihre Nachricht.',
     en: 'I am open for new projects – remote or on site. Interested in working together? I look forward to hearing from you.',
   },
-  direct: { de: 'Oder direkt', en: 'Or directly' },
+  direct: { de: 'Auch zu finden auf', en: 'Also find me on' },
   profile: { de: 'Profil ansehen', en: 'View profile' },
   form: {
     name: { de: 'Name', en: 'Name' },
@@ -509,8 +506,8 @@ export const contact = {
       en: 'Thank you – your message has arrived. I will get back to you shortly.',
     },
     error: {
-      de: 'Das hat leider nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie mir direkt per E-Mail.',
-      en: 'Something went wrong. Please try again or email me directly.',
+      de: 'Das hat leider nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie mir über LinkedIn.',
+      en: 'Something went wrong. Please try again or message me on LinkedIn.',
     },
   },
 };
