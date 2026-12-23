@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { site, homePath, type Lang } from '../data/content';
+import { legal, legalPages, imprintText as t, privacySections, privacyUpdated, type LegalPageId } from '../data/legal';
+
+interface Props {
+  lang: Lang;
+  page: LegalPageId;
+}
+
+const { lang, page } = Astro.props;
+const { path, title } = legalPages[page];
+const hoster = legal.hoster ? `: ${legal.hoster}` : '';
+---
+
+<Base lang={lang} paths={path} title={`${title[lang]} | ${site.name}`} noindex>
+  <Header lang={lang} paths={path} />
+  <main id="main" class="container legal">
+    <h1>{title[lang]}</h1>
+    {
+      page === 'imprint' ? (
+        <>
+          <h2>{t.basis[lang]}</h2>
+          <p>
+            {site.name}
+            <br />
+            {site.company}
+            {legal.address.map((line) => (
+              <>
+                <br />
+                {line}
+              </>
+            ))}
+          </p>
+          <h2>{t.contact[lang]}</h2>
+          <p>
+            {t.email[lang]}:{' '}
+            <a data-mail-user={legal.emailUser} data-mail-domain={legal.emailDomain}>
+              {legal.emailUser} (at) {legal.emailDomain}
+            </a>
+            {legal.phone && (
+              <>
+                <br />
+                {t.phone[lang]}: {legal.phone}
+              </>
+            )}
+            <br />
+            <a href={`${homePath[lang]}#contact`}>{t.form[lang]}</a>
+          </p>
+          {legal.vatId && (
+            <>
+              <h2>{t.vat[lang]}</h2>
+              <p>{legal.vatId}</p>
+            </>
+          )}
+        </>
+      ) : (
+        <>
+          {privacySections[lang].map((s) => (
+            <section>
+              <h2>{s.title}</h2>
+              <Fragment set:html={s.html.replace('{{hoster}}', hoster)} />
+            </section>
+          ))}
+          <p>{privacyUpdated[lang]}</p>
+        </>
+      )
+    }
+  </main>
+  <Footer lang={lang} />
+</Base>

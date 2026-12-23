@@ -1,11 +1,15 @@
 ---
-import { ui, site, homePath, langs, type Lang } from '../data/content';
+import { ui, site, homePath, langs, type Lang, type L } from '../data/content';
 
 interface Props {
   lang: Lang;
+  /** Pfade der aktuellen Seite je Sprache (für den Sprachwechsel) */
+  paths?: L;
 }
 
-const { lang } = Astro.props;
+const { lang, paths = homePath } = Astro.props;
+// Auf Unterseiten führen die Menüpunkte zurück zur Startseite
+const home = paths === homePath ? '' : homePath[lang];
 const nav = [
   { href: '#services', label: ui.nav.services[lang] },
   { href: '#projects', label: ui.nav.projects[lang] },
@@ -25,15 +29,15 @@ const nav = [
     </a>
 
     <nav class="site-nav" id="site-nav" aria-label={ui.menu[lang]}>
-      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
-      <a href="#contact" class="nav-contact-mobile">{ui.nav.contact[lang]}</a>
+      {nav.map((item) => <a href={`${home}${item.href}`}>{item.label}</a>)}
+      <a href={`${home}#contact`} class="nav-contact-mobile">{ui.nav.contact[lang]}</a>
     </nav>
 
     <div class="header-actions">
       <div class="lang-switch" role="group" aria-label={ui.langSwitch[lang]}>
         {
           langs.map((l) => (
-            <a href={homePath[l]} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>
+            <a href={paths[l]} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>
               {l.toUpperCase()}
             </a>
           ))
@@ -50,7 +54,7 @@ const nav = [
         </svg>
       </button>
 
-      <a href="#contact" class="btn btn-primary btn-sm header-cta">{ui.nav.contact[lang]}</a>
+      <a href={`${home}#contact`} class="btn btn-primary btn-sm header-cta">{ui.nav.contact[lang]}</a>
 
       <button type="button" class="icon-btn menu-btn" data-menu-toggle aria-label={ui.menu[lang]} aria-expanded="false" aria-controls="site-nav">
         <span class="menu-bars" aria-hidden="true"></span>

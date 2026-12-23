@@ -1,5 +1,6 @@
 ---
 import { contact, site, links, type Lang } from '../data/content';
+import { legalPages } from '../data/legal';
 
 interface Props {
   lang: Lang;
@@ -73,6 +74,9 @@ const profiles = [
         </label>
         <!-- Honeypot gegen Spam-Bots (Formspree wertet _gotcha aus) -->
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true" />
+        <p class="form-privacy">
+          {f.privacy[lang]} <a href={legalPages.privacy.path[lang]}>{legalPages.privacy.title[lang]}</a>.
+        </p>
         <div class="form-footer">
           <button type="submit" class="btn btn-primary">
             <span data-label>{f.submit[lang]}</span>

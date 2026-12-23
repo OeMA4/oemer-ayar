@@ -62,6 +62,7 @@ export const ui = {
   role: { de: 'Rolle', en: 'Role' },
   github: { de: 'Auf GitHub ansehen', en: 'View on GitHub' },
   rights: { de: 'Alle Rechte vorbehalten.', en: 'All rights reserved.' },
+  legal: { de: 'Rechtliches', en: 'Legal' },
   top: { de: 'Nach oben', en: 'Back to top' },
 } satisfies Record<string, L | Record<string, L>>;
 
@@ -499,6 +500,10 @@ export const contact = {
     subjectPh: { de: 'Worum geht es?', en: 'What is it about?' },
     message: { de: 'Nachricht', en: 'Message' },
     messagePh: { de: 'Ihre Nachricht …', en: 'Your message …' },
+    privacy: {
+      de: 'Ihre Angaben werden über den Dienst Formspree (USA) übermittelt. Mehr dazu in der',
+      en: 'Your details are transmitted via the service Formspree (USA). Learn more in the',
+    },
     submit: { de: 'Nachricht senden', en: 'Send message' },
     sending: { de: 'Wird gesendet …', en: 'Sending …' },
     success: {

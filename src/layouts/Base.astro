@@ -2,14 +2,18 @@
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import '../styles/global.css';
-import { site, links, homePath, type Lang } from '../data/content';
+import { site, links, homePath, type Lang, type L } from '../data/content';
 
 interface Props {
   lang: Lang;
+  /** Pfade dieser Seite je Sprache */
+  paths?: L;
+  title?: string;
+  noindex?: boolean;
 }
 
-const { lang } = Astro.props;
-const canonical = new URL(homePath[lang], site.url).href;
+const { lang, paths = homePath, title = site.title[lang], noindex = false } = Astro.props;
+const canonical = new URL(paths[lang], site.url).href;
 const ogImage = new URL('/og.jpg', site.url).href;
 
 const jsonLd = {
@@ -31,18 +35,19 @@ const jsonLd = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{site.title[lang]}</title>
+    <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="description" content={site.description[lang]} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="de" href={new URL(homePath.de, site.url).href} />
-    <link rel="alternate" hreflang="en" href={new URL(homePath.en, site.url).href} />
-    <link rel="alternate" hreflang="x-default" href={new URL(homePath.de, site.url).href} />
+    <link rel="alternate" hreflang="de" href={new URL(paths.de, site.url).href} />
+    <link rel="alternate" hreflang="en" href={new URL(paths.en, site.url).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(paths.de, site.url).href} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={site.title[lang]} />
+    <meta property="og:title" content={title} />
     <meta property="og:description" content={site.description[lang]} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
@@ -141,6 +146,13 @@ const jsonLd = {
           if (section) spy.observe(section);
         });
       }
+
+      // E-Mail-Adresse im Impressum erst im Browser zusammensetzen (Spam-Schutz)
+      document.querySelectorAll<HTMLAnchorElement>('[data-mail-user]').forEach((a) => {
+        const address = `${a.dataset.mailUser}@${a.dataset.mailDomain}`;
+        a.href = `mailto:${address}`;
+        a.textContent = address;
+      });
 
       // Kontaktformular ohne Seitenwechsel absenden
       const form = document.querySelector<HTMLFormElement>('[data-contact-form]');

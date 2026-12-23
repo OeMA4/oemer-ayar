@@ -1,5 +1,6 @@
 ---
 import { ui, site, type Lang } from '../data/content';
+import { legalPages } from '../data/legal';
 
 interface Props {
   lang: Lang;
@@ -12,6 +13,9 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="container footer-inner">
     <p>© {year} {site.name} · {site.company}. {ui.rights[lang]}</p>
+    <nav class="footer-legal" aria-label={ui.legal[lang]}>
+      {Object.values(legalPages).map((p) => <a href={p.path[lang]}>{p.title[lang]}</a>)}
+    </nav>
     <a href="#top" class="text-link">
       {ui.top[lang]}
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

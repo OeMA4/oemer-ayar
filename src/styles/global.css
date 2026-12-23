@@ -1105,6 +1105,17 @@ strong {
   background: rgba(255, 255, 255, 0.08);
 }
 
+.form-privacy {
+  font-size: 0.85rem;
+  color: var(--panel-muted);
+}
+
+.form-privacy a {
+  color: var(--panel-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .form-footer {
   display: flex;
   flex-wrap: wrap;
@@ -1153,6 +1164,44 @@ strong {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
+}
+
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.footer-legal a:hover {
+  color: var(--ink);
+}
+
+/* ---------- Impressum & Datenschutz ---------- */
+
+.legal {
+  padding-block: calc(var(--header-h) + 3rem) 4rem;
+}
+
+.legal h1 {
+  font-size: clamp(1.9rem, 5vw, 2.8rem);
+  overflow-wrap: anywhere;
+}
+
+.legal h2 {
+  margin-top: 2.25rem;
+  font-size: 1.25rem;
+}
+
+.legal p {
+  max-width: 68ch;
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.legal p a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* ---------- Einblenden ---------- */
